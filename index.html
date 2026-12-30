@@ -1,1 +1,156 @@
 
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMMANUEL 974 STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10101c;color:white;font-family:Arial,sans-serif;padding:18px}
+header{text-align:center;padding:22px 5px;background:linear-gradient(135deg,#5014a5,#a020f0);border-radius:18px}
+h1{font-size:25px;margin:5px}
+header p{margin:8px 0}
+h2{color:#c58aff;font-size:19px}
+.panel{background:#1d1b2c;padding:16px;border-radius:15px;margin-top:16px}
+label{display:block;margin:14px 0 7px;font-weight:bold}
+textarea,input,select{width:100%;padding:13px;border:1px solid #55436d;border-radius:9px;background:#29263a;color:white;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+button{border:0;border-radius:10px;padding:14px;background:#922cf0;color:white;font-weight:bold;font-size:15px;width:100%;margin-top:12px}
+button:active{background:#6514a8}
+.secondary{background:#39334d}
+#result{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+small{color:#bbb}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 EMMANUEL 974 STUDIO</h1>
+<p>TON STUDIO DE CRÉATION VIDÉO IA</p>
+<small>Imagine • Crée • Réalise</small>
+</header>
+
+<div class="panel">
+<h2>🎥 Type de création</h2>
+<label>Mode de génération</label>
+<select id="mode">
+<option>Texte vers vidéo</option>
+<option>Image vers vidéo</option>
+</select>
+
+<label>Ton scénario / description</label>
+<textarea id="prompt" placeholder="Décris précisément la vidéo que tu souhaites créer..."></textarea>
+
+<label>Importer une image</label>
+<input type="file" id="image" accept="image/*">
+<small>Pour les créations image vers vidéo.</small>
+</div>
+
+<div class="panel">
+<h2>⚙️ Réglages vidéo</h2>
+<label>Durée</label>
+<select id="duration">
+<option>5 secondes</option>
+<option>10 secondes</option>
+<option selected>15 secondes</option>
+<option>20 secondes</option>
+<option>30 secondes</option>
+<option>45 secondes</option>
+<option>60 secondes</option>
+<option>90 secondes</option>
+<option>120 secondes</option>
+<option>Personnalisée</option>
+</select>
+
+<label>Format</label>
+<select id="format">
+<option>Vertical 9:16 - TikTok</option>
+<option>Horizontal 16:9 - YouTube</option>
+<option>Carré 1:1</option>
+</select>
+
+<label>Qualité</label>
+<select id="quality">
+<option>HD 1080p</option>
+<option>Full HD</option>
+<option>4K Ultra HD</option>
+<option>8K</option>
+</select>
+</div>
+
+<div class="panel">
+<h2>🎨 Personnalisation avancée</h2>
+<label>Paysage / environnement</label>
+<input id="landscape" placeholder="Ville, plage, montagne, désert...">
+
+<label>Vêtements</label>
+<input id="clothes" placeholder="Costume, tenue militaire, vêtements...">
+
+<label>Objets et accessoires</label>
+<input id="objects" placeholder="Voitures, armes fictives, accessoires...">
+
+<label>Personnages</label>
+<input id="characters" placeholder="Décris les personnages...">
+
+<label>Mouvements de caméra</label>
+<select id="camera">
+<option>Caméra cinématographique dynamique</option>
+<option>Travelling avant</option>
+<option>Vue aérienne par drone</option>
+<option>Ralenti spectaculaire</option>
+<option>Caméra à l'épaule</option>
+<option>Plan fixe</option>
+</select>
+
+<label>Style visuel</label>
+<select id="style">
+<option>Photorealiste cinématographique</option>
+<option>Film d'action hollywoodien</option>
+<option>Science-fiction</option>
+<option>Documentaire réaliste</option>
+<option>Animation 3D</option>
+<option>Manga</option>
+</select>
+</div>
+
+<div class="panel">
+<h2>🚀 Création</h2>
+<button onclick="generate()">GÉNÉRER MON PROMPT VIDÉO</button>
+<div id="result"></div>
+<button class="secondary" onclick="copyPrompt()">📋 COPIER MON PROMPT</button>
+</div>
+
+<script>
+function generate(){
+const val=id=>document.getElementById(id).value;
+const p=val('prompt').trim();
+if(!p){alert('Décris d’abord ta vidéo !');return;}
+const result=`EMMANUEL 974 STUDIO
+
+SCÉNARIO : ${p}
+
+MODE : ${val('mode')}
+DURÉE : ${val('duration')}
+FORMAT : ${val('format')}
+QUALITÉ : ${val('quality')}
+PAYSAGE : ${val('landscape')}
+VÊTEMENTS : ${val('clothes')}
+OBJETS : ${val('objects')}
+PERSONNAGES : ${val('characters')}
+CAMÉRA : ${val('camera')}
+STYLE : ${val('style')}
+
+Réalisation photoréaliste, mouvements naturels, cohérence visuelle, éclairage professionnel, détails précis, qualité cinématographique.`;
+document.getElementById('result').textContent=result;
+}
+function copyPrompt(){
+const t=document.getElementById('result').textContent;
+if(!t){alert('Génère d’abord ton prompt !');return;}
+if(navigator.clipboard){
+navigator.clipboard.writeText(t).then(()=>alert('Prompt copié !')).catch(()=>alert('Sélectionne le texte pour le copier.'));
+}else{alert('Sélectionne le texte pour le copier.');}
+}
+</script>
+</body>
+</html>
